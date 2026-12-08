@@ -11,6 +11,7 @@ import rumps
 
 APP_DIR = P.Path.home() / "Library/Application Support/DebateSorter"
 CONFIG, STATE = APP_DIR / "config.json", APP_DIR / "state.json"
+MAX_NAME = 12  # max characters of the round name shown in the menu bar (0 = side only)
 DEFAULTS = dict(downloads=str(P.Path.home() / "Downloads"), dest="", exts=[".docx", ".cmir"])
 
 
@@ -99,8 +100,12 @@ class Sorter(rumps.App):
 
     def refresh(self):
         s = self.st
-        tag = f'{s["round"]} · {s["side"]}' if s["round"] else ""
-        self.title = ("⚖️ " + tag + (" ⏸" if s["paused"] else "")).strip()
+        tag = f'{s["round"]} · {s["side"]}' if s["round"] else ""   # full text, shown in the menu
+        n = s["round"]
+        if len(n) > MAX_NAME:  # long names get cut so macOS doesn't hide the icon
+            n = (n[:MAX_NAME].rstrip() + "…") if MAX_NAME > 0 else ""
+        bar = (f'{n} · {s["side"]}' if n else s["side"]) if s["round"] else ""
+        self.title = ("⚖️ " + bar + (" ⏸" if s["paused"] else "")).strip()
         self.status.title = f'{tag} · {s["moved"]} filed' if tag else "No round set"
         self.side_item.title = "Side: " + s["side"]
         self.pause_item.title = "Resume Sorting" if s["paused"] else "Pause Sorting"

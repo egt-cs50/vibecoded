@@ -13,7 +13,7 @@ A tiny macOS menu bar app for policy debate. Set the name of the current round, 
 
 ## Features
 
-- **Menu bar only.** No Dock icon; the icon shows the current round and side, e.g. `⚖️ Round 3 · AFF`.
+- **Menu bar only.** No Dock icon; the icon shows the current round and side, e.g. `⚖️ Round 3 · AFF`. Long round names are shortened in the menu bar (set `MAX_NAME` in `debate_sorter.py`); the full name always shows at the top of the menu.
 - **Set Round:** type a round name once and downloads start sorting.
 - **AFF/NEG toggle:** one click to switch sides; the side is part of the folder name.
 - **Pause / Resume** sorting for downloads that aren't for the round.

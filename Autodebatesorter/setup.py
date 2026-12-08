@@ -1,3 +1,4 @@
+#!/usr/bin/env 
 import sys
 
 if sys.platform != "darwin":
