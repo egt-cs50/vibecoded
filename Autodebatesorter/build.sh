@@ -1,6 +1,10 @@
 #!/bin/bash
-# Run from this folder on your Mac:  bash build.sh
+# Run from this folder on a Mac:  bash build.sh
 set -e
+if [ "$(uname)" != "Darwin" ]; then
+  echo "Error: Debate Sorter only builds and runs on macOS (detected: $(uname))." >&2
+  exit 1
+fi
 cd "$(dirname "$0")"
 python3 -m venv .venv
 source .venv/bin/activate

@@ -1,0 +1,48 @@
+# --- Personal config & app state (hold your folder paths; live outside the repo,
+#     but ignored in case a copy ever lands here) ---
+config.json
+state.json
+DebateSorter/
+Application Support/
+
+# --- Secrets and credentials ---
+.env
+.env.*
+*.env
+secrets/
+*.pem
+*.key
+*.p12
+*.mobileprovision
+credentials.json
+client_secret*.json
+token.json
+service-account*.json
+.netrc
+
+# --- Debate files and synced folders (never commit evidence or speech docs) ---
+*.docx
+*.cmir
+Speechdocs/
+Debate/
+GoogleDrive-*/
+.shortcut-targets-by-id/
+
+# --- Python / build output ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# --- macOS / editors / logs ---
+.DS_Store
+.AppleDouble
+.LSOverride
+.idea/
+.vscode/
+*.log
