@@ -13,6 +13,7 @@ setup(
     app=["debate_sorter.py"],
     setup_requires=["py2app"],
     options={"py2app": {
+        "iconfile": "icon.icns",
         "packages": ["rumps"],
         "includes": extra,
         "plist": {

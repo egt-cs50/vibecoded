@@ -86,6 +86,17 @@ Your choices are saved to `~/Library/Application Support/DebateSorter/config.jso
 
 You can edit `exts` by hand to sort other file types, then quit and relaunch the app. Deleting `config.json` brings back the first-launch setup.
 
+## App icon
+
+`icon.icns` is bundled into the app by `setup.py`. To regenerate or tweak it (colors, glyph), edit and run:
+
+```bash
+pip install pillow numpy
+python make_icon.py
+```
+
+This rewrites `icon.icns` and a `icon_preview.png` you can open to check the result.
+
 ## Usage
 
 1. Click the ⚖️ icon → **Set Round…** and enter a name (for example `Round 3 vs Westview`).
